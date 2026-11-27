@@ -1,0 +1,23 @@
+logLevel: info
+
+rtsp: true
+rtspAddress: 127.0.0.1:8554
+rtspTransports: [tcp]
+
+rtmp: false
+
+hls: true
+hlsAddress: 127.0.0.1:8888
+
+webrtc: true
+webrtcAddress: 127.0.0.1:8889
+webrtcLocalUDPAddress: 127.0.0.1:8189
+webrtcAdditionalHosts: [127.0.0.1]
+
+srt: false
+
+paths:
+  cam01:
+    source: rtsp://viewer:viewer@camera01.local:8554/cam01
+    rtspTransport: tcp
+    sourceOnDemand: false

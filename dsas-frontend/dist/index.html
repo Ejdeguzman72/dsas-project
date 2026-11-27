@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>DSAS | Surveillance Operations</title>
+  <script type="module" crossorigin src="/assets/index-CQGJvHkc.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BWiwvJwi.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-logo">DS</div>
+
+                <div>
+                    <h1>DSAS</h1>
+                    <span>Surveillance Operations</span>
+                </div>
+            </div>
+
+            <div class="nav-label">WORKSPACE</div>
+
+            <nav class="navigation">
+                <button disabled>Overview</button>
+                <button class="active">Live View</button>
+                <button disabled>Cameras</button>
+                <button disabled>Recordings</button>
+                <button disabled>Events</button>
+            </nav>
+
+            <div class="nav-label">SYSTEM</div>
+
+            <nav class="navigation">
+                <button disabled>System Health</button>
+                <button disabled>Settings</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>DSAS v0.1.0</span>
+                <span>Local Surveillance System</span>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="header">
+                <div>
+                    <h2>Surveillance Overview</h2>
+                    <p>Monitor your connected camera network.</p>
+                </div>
+
+                <div id="system-clock" class="system-clock">
+                    --
+                </div>
+            </header>
+
+            <section class="statistics">
+
+                <article class="stat-card">
+                    <span>Registered Cameras</span>
+                    <strong id="camera-count">00</strong>
+                    <small>Configured devices</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>Online Cameras</span>
+                    <strong>--</strong>
+                    <small>Monitoring not configured</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>Offline Cameras</span>
+                    <strong>--</strong>
+                    <small>Monitoring not configured</small>
+                </article>
+
+            </section>
+
+            <section class="surveillance">
+
+                <div class="toolbar">
+
+                    <div>
+                        <h3>Live Surveillance</h3>
+                        <p>Camera monitoring workspace</p>
+                    </div>
+
+                    <div class="toolbar-actions">
+
+                        <button data-layout="1">
+                            1 × 1
+                        </button>
+
+                        <button data-layout="4" class="active">
+                            2 × 2
+                        </button>
+
+                        <button data-layout="9">
+                            3 × 3
+                        </button>
+
+                        <button id="fullscreen-button">
+                            Fullscreen
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="camera-grid" class="camera-grid">
+                </div>
+
+            </section>
+
+            <footer class="main-footer">
+                <span>DSAS Surveillance Operations</span>
+                <span>MONITOR · DETECT · PROTECT</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+</body>
+</html>
