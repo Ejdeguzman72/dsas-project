@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: dsas-backend
+
+  # Database configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/dsa-surveillance
+    username: ${DSA_CHAT_DB_USERNAME}
+    password: ${DSA_CHAT_DB_PASSWORD}
+
+    hikari:
+      pool-name: DSAS-ConnectionPool
+      minimum-idle: 1
+      maximum-pool-size: 6
+      connection-timeout: 25000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      auto-commit: true
+
+    tomcat:
+      initial-size: 5
+      max-wait: 25000
+      max-active: 6
+      max-idle: 5
+      min-idle: 1
+      default-auto-commit: true
+
+  # Database initialization
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      continue-on-error: false
+
+  # JPA and Hibernate
+  jpa:
+    show-sql: false
+    generate-ddl: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+# Server configuration
+server:
+  port: 8080
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.deguzman.dsas: INFO
+    org.springframework.jdbc.core: INFO
+    org.springframework.jdbc.datasource.init: INFO
+    org.apache.catalina: INFO
+    com.zaxxer.hikari: INFO
