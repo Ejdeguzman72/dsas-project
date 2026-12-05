@@ -3,7 +3,6 @@ package com.deguzman.dsas_backend.repository;
 import com.deguzman.dsas_backend.domain.Camera;
 import com.deguzman.dsas_backend.domain.CameraMapper;
 import com.deguzman.dsas_backend.domain.SQLStringConstants;
-import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
@@ -13,8 +12,8 @@ import java.util.Optional;
 
 @Repository
 public class CameraRepositoryImpl implements CameraRepository {
-    private JdbcClient jdbcClient;
-    private CameraMapper cameraMapper;
+    private final JdbcClient jdbcClient;
+    private final CameraMapper cameraMapper;
 
     @Autowired
     public CameraRepositoryImpl(CameraMapper cameraMapper,JdbcClient jdbcClient) {
@@ -23,11 +22,10 @@ public class CameraRepositoryImpl implements CameraRepository {
     }
     @Override
     public List<Camera> retrievAllCameras() {
-        List<Camera> list = jdbcClient.sql(SQLStringConstants.RETRIEVE_ALL_CAMERAS_SQL)
+
+        return jdbcClient.sql(SQLStringConstants.RETRIEVE_ALL_CAMERAS_SQL)
                 .query(cameraMapper)
                 .list();
-
-        return list;
     }
 
     @Override
