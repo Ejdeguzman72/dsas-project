@@ -1,17 +1,26 @@
 export const AppConfig = {
 
-    applicationName: "DSAS",
-    applicationVersion: "0.1.0",
+    application: {
+        name: "DSAS",
+        version: "1.0.0"
+    },
 
     api: {
-        baseUrl: "http://localhost:8080"
+        baseUrl: "http://localhost:8080",
+        timeout: 10000,
+
+        endpoints: {
+            cameras: "/dsas/cameras/all"
+        }
     },
 
     media: {
-        protocol: "http",
-        webrtcPort: 8889,
-        hlsPort: 8888,
-        rtspPort: 8554
+        protocol: "http"
+    },
+
+    dashboard: {
+        defaultLayout: 4,
+        clockInterval: 1000
     }
 
 } as const;

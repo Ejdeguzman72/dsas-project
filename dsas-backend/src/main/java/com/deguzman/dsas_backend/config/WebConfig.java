@@ -9,7 +9,8 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/api/**")
+
+        registry.addMapping("/dsas/**")
                 .allowedOrigins("http://localhost:5173")
                 .allowedMethods(
                         "GET",
@@ -19,6 +20,9 @@ public class WebConfig implements WebMvcConfigurer {
                         "DELETE",
                         "OPTIONS"
                 )
-                .allowedHeaders("*");
+                .allowedHeaders("*")
+                .maxAge(3600);
+
     }
+
 }

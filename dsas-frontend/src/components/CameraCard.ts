@@ -1,10 +1,11 @@
 import type { Camera } from "../models/Camera";
+import { CameraService } from "../services/CameraService";
 
 export class CameraCard {
 
-    public constructor(
-        private readonly camera: Camera | undefined,
-        private readonly index: number
+    constructor(
+        private readonly camera: Camera,
+        private readonly cameraService: CameraService
     ) {}
 
     public render(): HTMLElement {
@@ -13,12 +14,54 @@ export class CameraCard {
 
         card.className = "camera-card";
 
+        card.dataset.cameraId =
+            String(this.camera.cameraId);
+
         card.append(
+            this.createHeader(),
             this.createScreen(),
-            this.createInformation()
+            this.createFooter()
         );
 
         return card;
+
+    }
+
+    private createHeader(): HTMLElement {
+
+        const header = document.createElement("div");
+
+        header.className = "camera-header";
+
+        const information = document.createElement("div");
+
+        information.className = "camera-information";
+
+        const name = document.createElement("h3");
+
+        name.className = "camera-name";
+        name.textContent = this.camera.name;
+
+        const code = document.createElement("span");
+
+        code.className = "camera-code";
+        code.textContent = this.camera.cameraCode;
+
+        information.append(name, code);
+
+        const status = document.createElement("span");
+
+        status.className = this.camera.enabled
+            ? "camera-status enabled"
+            : "camera-status disabled";
+
+        status.textContent = this.camera.enabled
+            ? "ENABLED"
+            : "DISABLED";
+
+        header.append(information, status);
+
+        return header;
 
     }
 
@@ -28,58 +71,85 @@ export class CameraCard {
 
         screen.className = "camera-screen";
 
-        if (this.camera?.enabled) {
+        if (!this.camera.enabled) {
 
-            const iframe = document.createElement("iframe");
-
-            iframe.src = this.camera.streamUrl;
-            iframe.title = this.camera.name;
-            iframe.allow = "autoplay; fullscreen";
-            iframe.allowFullscreen = true;
-
-            screen.appendChild(iframe);
-
-        } else {
-
-            const placeholder = document.createElement("span");
+            const placeholder =
+                document.createElement("div");
 
             placeholder.className = "camera-placeholder";
-            placeholder.textContent = "NO CAMERA ASSIGNED";
+
+            placeholder.textContent = "Camera disabled";
 
             screen.appendChild(placeholder);
 
+            return screen;
+
         }
+
+        const orientation = this.getOrientation();
+
+        if (orientation === 90 || orientation === 270) {
+
+            screen.classList.add("portrait");
+
+        }
+
+        const iframe = document.createElement("iframe");
+
+        iframe.className =
+            `camera-stream rotate-${orientation}`;
+
+        iframe.src =
+            this.cameraService.getWebRtcUrl(this.camera);
+
+        iframe.title = this.camera.name;
+
+        iframe.allow = "autoplay; fullscreen";
+
+        iframe.allowFullscreen = true;
+
+        iframe.loading = "eager";
+
+        screen.appendChild(iframe);
 
         return screen;
 
     }
 
-    private createInformation(): HTMLElement {
+    private createFooter(): HTMLElement {
 
-        const information = document.createElement("div");
+        const footer = document.createElement("div");
 
-        information.className = "camera-info";
+        footer.className = "camera-footer";
 
-        const name = document.createElement("span");
+        const location = document.createElement("span");
 
-        name.className = "camera-name";
+        location.className = "camera-location";
 
-        name.textContent = this.camera?.name ??
-            `Camera ${String(this.index + 1).padStart(2, "0")}`;
+        location.textContent =
+            this.camera.location || "Unassigned";
 
-        const status = document.createElement("span");
+        const hostname = document.createElement("span");
 
-        status.className = this.camera?.enabled
-            ? "camera-status status-configured"
-            : "camera-status status-standby";
+        hostname.className = "camera-hostname";
 
-        status.textContent = this.camera?.enabled
-            ? "CONFIGURED"
-            : "STANDBY";
+        hostname.textContent = this.camera.hostname;
 
-        information.append(name, status);
+        footer.append(location, hostname);
 
-        return information;
+        return footer;
+
+    }
+
+    private getOrientation(): number {
+
+        const supportedOrientations = [0, 90, 180, 270];
+
+        return supportedOrientations.includes(
+            this.camera.orientation
+        )
+            ? this.camera.orientation
+            : 0;
 
     }
 

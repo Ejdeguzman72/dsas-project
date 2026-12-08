@@ -1,0 +1,29 @@
+
+:root {
+    --background: #0b1018;
+    --sidebar: #101722;
+    --surface: #151e2b;
+    --surface-hover: #1c2938;
+    --border: #283546;
+
+    --primary: #60a5fa;
+    --primary-hover: #93c5fd;
+
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fbbf24;
+
+    --sidebar-width: 240px;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+
+    --font-family: "Segoe UI", Arial, sans-serif;
+
+    --transition: 150ms ease;
+}

@@ -1,56 +1,85 @@
-import type { Camera } from "../models/Camera";
+import axios from "axios";
+import type { AxiosInstance } from "axios";
+
 import { AppConfig } from "../config/AppConfig";
+import type { Camera } from "../models/Camera";
+import { CameraListResponse } from "../models/CameraListResponse";
 
 export class CameraService {
 
-    public getAllCameras(): Camera[] {
+    private readonly api: AxiosInstance;
 
-        return [
-            this.createCamera(
-                "CAM-001",
-                "Camera 01",
-                "camera01.local",
-                "Unassigned",
-                "cam01"
-            )
-        ];
+    constructor() {
+
+        this.api = axios.create({
+
+            baseURL: AppConfig.api.baseUrl,
+
+            timeout: AppConfig.api.timeout,
+
+            headers: {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+
+        });
 
     }
 
-    private createCamera(
-        id: string,
-        name: string,
-        hostname: string,
-        location: string,
-        streamPath: string
-    ): Camera {
+    public async getAllCameras(): Promise<Camera[]> {
 
-        return {
-            id,
-            name,
-            hostname,
-            location,
-            streamPath,
-            streamUrl: this.buildStreamUrl(
-                hostname,
-                streamPath
-            ),
-            enabled: true
-        };
+        const response = await this.api.get<CameraListResponse>(
+            AppConfig.api.endpoints.cameras
+        );
+
+        return response.data.list;
+
+    }
+
+    public getWebRtcUrl(camera: Camera): string {
+
+        return this.buildStreamUrl(
+            AppConfig.media.protocol,
+            camera.hostname,
+            camera.webrtcPort,
+            camera.streamPath
+        );
+
+    }
+
+    public getRtspUrl(camera: Camera): string {
+
+        return this.buildStreamUrl(
+            "rtsp",
+            camera.hostname,
+            camera.rtspPort,
+            camera.streamPath
+        );
+
+    }
+
+    public getHlsUrl(camera: Camera): string {
+
+        return this.buildStreamUrl(
+            AppConfig.media.protocol,
+            camera.hostname,
+            camera.hlsPort,
+            camera.streamPath
+        );
 
     }
 
     private buildStreamUrl(
+        protocol: string,
         hostname: string,
+        port: number,
         streamPath: string
     ): string {
 
-        const {
-            protocol,
-            webrtcPort
-        } = AppConfig.media;
+        const normalizedPath =
+            streamPath.replace(/^\/+|\/+$/g, "");
 
-        return `${protocol}://${hostname}:${webrtcPort}/${streamPath}`;
+        return `${protocol}://${hostname}:${port}/${normalizedPath}`;
 
     }
 

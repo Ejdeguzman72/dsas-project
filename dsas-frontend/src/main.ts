@@ -3,8 +3,27 @@ import "./styles/dashboard.css";
 
 import { DashboardPage } from "./pages/DashboardPage";
 
-const dashboard = new DashboardPage();
+async function initialize(): Promise<void> {
 
-dashboard.initialize();
+    try {
 
-console.info("DSAS initialized successfully.");
+        const dashboard = new DashboardPage();
+
+        await dashboard.initialize();
+
+        console.info(
+            "DSAS initialized successfully."
+        );
+
+    } catch (error) {
+
+        console.error(
+            "DSAS initialization failed:",
+            error
+        );
+
+    }
+
+}
+
+void initialize();
